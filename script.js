@@ -1,6 +1,6 @@
 const moviesData = [
 
-    // ================= HOLLYWOOD =================
+    
     {
         id: 0,
         title: 'Avengers: Endgame',
@@ -33,7 +33,7 @@ const moviesData = [
         description: 'The inspiring true story of cricket legend MS Dhoni\'s journey from humble beginnings to becoming India\'s greatest cricket captain.'
     },
 
-    // ================= BOLLYWOOD =================
+    
     {
         id: 3,
         title: 'Jawan',
@@ -75,7 +75,7 @@ const moviesData = [
         description: 'Three friends wake up after a wild bachelor party with no memory and must find their missing friend before the wedding.'
     },
 
-    // ================= OLLYWOOD =================
+    
    
       {
         id: 7,
@@ -118,7 +118,7 @@ const moviesData = [
         description: 'An action-packed Hollywood movie with powerful performances.'
     },
 
-    // ================= HOLLYWOOD NEW =================
+    
     {
         id: 11,
         title: 'Titanic',
@@ -140,7 +140,7 @@ const moviesData = [
         description: 'An ex-hitman seeks vengeance.'
     },
 
-    // ================= BOLLYWOOD NEW =================
+    
     {
         id: 13,
         title: 'Dilwale Dulhania Le Jayenge',
@@ -173,25 +173,25 @@ const moviesData = [
     }
 ];
 
-// ======================== GLOBAL VARIABLES ========================
+
 let currentPage = 'home';
 let filteredMovies = [...moviesData];
 
-// ======================== INITIALIZATION ========================
+
 document.addEventListener('DOMContentLoaded', function() {
     if (document.getElementById('moviesGrid')) {
         initHomePage();
     }
 });
 
-// ======================== HOME PAGE INITIALIZATION ========================
+// HOME PAGE INITIALIZATION 
 function initHomePage() {
     displayMovies(moviesData);
     setupSearchFunctionality();
     setupFilterButtons();
 }
 
-// ======================== MOVIE DISPLAY FUNCTIONS ========================
+// MOVIE DISPLAY FUNCTIONS 
 function displayMovies(moviesToDisplay) {
     const moviesGrid = document.getElementById('moviesGrid');
     if (!moviesGrid) return;
@@ -226,7 +226,7 @@ function createMovieCard(movie) {
     return card;
 }
 
-// ======================== SEARCH FUNCTIONALITY ========================
+// SEARCH FUNCTIONALITY
 function setupSearchFunctionality() {
     const searchInput = document.getElementById('searchInput');
     if (!searchInput) return;
@@ -250,7 +250,7 @@ function performSearch(e) {
     displayMovies(results);
 }
 
-// ======================== FILTER FUNCTIONALITY ========================
+//  FILTER FUNCTIONALITY 
 let activeLanguage = 'all';
 let activeGenre = 'all';
 
@@ -285,7 +285,7 @@ function applyFilters() {
     displayMovies(filteredMovies);
 }
 
-// ======================== NAVIGATION FUNCTIONS ========================
+// NAVIGATION FUNCTIONS 
 function goToMovieDetails(movieId) {
     showLoadingSpinner(true);
     sessionStorage.setItem('selectedMovieId', movieId);
@@ -294,7 +294,7 @@ function goToMovieDetails(movieId) {
     }, 300);
 }
 
-// ======================== LOADING SPINNER ========================
+// LOADING SPINNER 
 function showLoadingSpinner(show) {
     const spinner = document.getElementById('loadingSpinner');
     if (spinner) {
@@ -303,7 +303,7 @@ function showLoadingSpinner(show) {
     }
 }
 
-// ======================== SEAT BOOKING PAGE FUNCTIONS ========================
+// SEAT BOOKING PAGE FUNCTIONS 
 let selectedSeats = [];
 const MAX_SEATS = 6;
 const CONVENIENCE_FEE = 30;
@@ -478,7 +478,7 @@ function generatePreBookedSeats(movieId, date, time) {
     const rows = ['A','B','C','D','E','F'];
     const bookedSeats = [];
     
-    // Book 35-50% of seats depending on show time
+    
     const isPrime = time === '5:00 PM' || time === '8:30 PM';
     const bookPercent = isPrime ? 0.50 : 0.30;
     
@@ -496,7 +496,7 @@ function generatePreBookedSeats(movieId, date, time) {
 function updateBookingSummary() {
     const seatCount = selectedSeats.length;
     
-    // Compute per-category breakdown
+    
     const catBreakdown = {};
     let ticketTotal = 0;
     selectedSeats.forEach(seatId => {
@@ -589,7 +589,6 @@ function generateBookingId() {
     return 'BK' + Math.random().toString(36).substr(2, 9).toUpperCase();
 }
 
-// ======================== CONFIRMATION PAGE FUNCTIONS ========================
 document.addEventListener('DOMContentLoaded', function() {
     if (document.querySelector('.confirmation-section')) {
         const params = new URLSearchParams(window.location.search);
@@ -635,7 +634,7 @@ function displayConfirmationDetails(bookingId, data) {
         }
     }
 
-    // Display seats with category badges
+    // Display seats with category 
     const seatsArray = data.selectedSeats.split(', ').filter(s => s.trim() !== '');
     const seatsDisplay = document.getElementById('selectedSeats');
     seatsDisplay.innerHTML = '';
@@ -674,7 +673,7 @@ function displayConfirmationDetails(bookingId, data) {
     }
 
     const seatCount = seatsArray.length;
-    // Use stored totalPrice if available, otherwise calculate
+    
     const totalAmount = data.totalPrice || (ticketTotal + 30);
 
     document.getElementById('totalAmount').textContent = totalAmount;
@@ -683,7 +682,7 @@ function displayConfirmationDetails(bookingId, data) {
 function generateQRCode(bookingId) {
     const qrContainer = document.getElementById('qrCode');
     if (!qrContainer) return;
-    qrContainer.innerHTML = ''; // Clear any existing content - prevents double QR
+    qrContainer.innerHTML = ''; 
 
     const qrData = `MELO MOVIES\nBooking ID: ${bookingId}`;
 
@@ -739,9 +738,9 @@ function downloadTicket() {
     const total = document.getElementById('totalAmount').textContent;
 
     const ticketContent = `
-╔════════════════════════════════════════╗
-║     MELO MOVIES - TICKET CONFIRMATION   ║
-╚════════════════════════════════════════╝
+
+   MELO MOVIES - TICKET CONFIRMATION  
+
 
 Booking ID: ${bookingId}
 Movie: ${movieName}
@@ -773,7 +772,7 @@ Thank you for booking with MELO MOVIES!
     document.body.removeChild(element);
 }
 
-// ======================== BANNER CAROUSEL ========================
+
 let currentSlide = 0;
 const slides = document.querySelectorAll('.carousel-slide');
 const indicators = document.querySelectorAll('.indicator');
