@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seat Selection - MELO MOVIES</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <a href="index.html" class="logo-link">
+                    <div class="logo-box"><i class="logo-icon">🍿</i></div>
+                    <div class="logo-text-block">
+                        <span class="logo-name">MELO</span>
+                        <span class="logo-sub">MOVIES</span>
+                    </div>
+                </a>
+            </div>
+            <div class="nav-middle">
+                <div class="city-selector">
+                    <select id="citySelect" class="city-dropdown">
+                        <option value="Mumbai">Mumbai</option>
+                        <option value="Delhi">Delhi</option>
+                        <option value="Bangalore">Bangalore</option>
+                        <option value="Hyderabad">Hyderabad</option>
+                        <option value="Pune">Pune</option>
+                        <option value="Bhubaneswar">Bhubaneswar</option>
+                        <option value="Kolkata">Kolkata</option>
+                    </select>
+                </div>
+                <div class="search-container">
+                    <input type="text" id="searchInput" class="search-input" placeholder="Search movies...">
+                    <button class="search-btn">🔍</button>
+                </div>
+            </div>
+            <div class="nav-right">
+                <button class="sign-in-btn">Sign In</button>
+            </div>
+        </div>
+    </nav>
+
+    <div id="signInModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>Sign In</h2>
+            <div class="sign-in-form">
+                <input type="text" id="emailInput" placeholder="Enter your email" class="form-input">
+                <input type="password" id="passwordInput" placeholder="Enter your password" class="form-input">
+                <button class="form-btn">Sign In with Email</button>
+            </div>
+            <div class="divider">OR</div>
+            <div class="social-sign-in">
+                <button class="social-btn google-btn"><i class="fab fa-google"></i> Sign In with Google</button>
+                <button class="social-btn apple-btn"><i class="fab fa-apple"></i> Sign In with Apple</button>
+                <button class="social-btn phone-btn"><i class="fas fa-phone"></i> Sign In with Phone</button>
+            </div>
+            <p class="sign-up-link">Don't have an account? <a href="#">Sign Up</a></p>
+        </div>
+    </div>
+
+    <section class="booking-header">
+        <h1 id="bookingMovieTitle"></h1>
+        <p id="bookingDateTime"></p>
+    </section>
+
+    <section class="booking-section">
+        <div class="booking-container">
+            <div class="seats-area">
+                <div class="screen-wrap">
+                    <div class="screen">SCREEN</div>
+                    <div class="screen-curve"></div>
+                </div>
+                <div class="seat-legend">
+                    <div class="legend-item">
+                        <div class="seat available"></div>
+                        <span>Available</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="seat selected"></div>
+                        <span>Selected</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="seat booked"></div>
+                        <span>Booked</span>
+                    </div>
+                </div>
+                <div class="seat-category-legend">
+                    <div class="cat-legend-item" style="border-color:#9b59b6;color:#9b59b6;">👑 Recliner — ₹450</div>
+                    <div class="cat-legend-item" style="border-color:#e67e22;color:#e67e22;">⭐ Royal — ₹280</div>
+                    <div class="cat-legend-item" style="border-color:#27ae60;color:#27ae60;">🎬 Premium — ₹180</div>
+                </div>
+                <div class="seat-availability-bar" id="seatAvailBar">
+                    <span id="availCount">-- seats available</span>
+                </div>
+                <div class="seat-grid" id="seatGrid"></div>
+                <p class="seat-warning" id="seatWarning"></p>
+            </div>
+
+            <div class="booking-summary">
+                <h2>Booking Summary</h2>
+                <div class="summary-item">
+                    <label>Movie:</label>
+                    <span id="summaryMovie"></span>
+                </div>
+                <div class="summary-item">
+                    <label>Date & Time:</label>
+                    <span id="summaryDateTime"></span>
+                </div>
+                <div class="summary-item">
+                    <label>Seats Selected:</label>
+                    <span id="summarySeats">-</span>
+                </div>
+                <div class="summary-item">
+                    <label>Number of Seats:</label>
+                    <span id="seatCount">0</span>
+                </div>
+                <hr>
+                <div class="price-breakdown">
+                    <div id="priceBreakdownRows">
+                        <div class="price-row">
+                            <span>Ticket Price</span>
+                            <span>₹0</span>
+                        </div>
+                    </div>
+                    <div class="price-row">
+                        <span>Convenience Fee</span>
+                        <span>₹<span id="convenienceFee">0</span></span>
+                    </div>
+                    <div class="price-row total">
+                        <span>Total Amount</span>
+                        <span>₹<span id="totalPrice">0</span></span>
+                    </div>
+                </div>
+                <button class="confirm-btn" id="confirmBooking" disabled>Confirm Booking</button>
+                <button class="back-btn" onclick="window.history.back()">Back</button>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>&copy; 2026 MELO MOVIES. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

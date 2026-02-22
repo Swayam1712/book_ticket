@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MELO MOVIES - Book Your Tickets</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <!-- Logo -->
+            <div class="logo">
+                <a href="index.html" class="logo-link">
+                    <div class="logo-box">
+                        <i class="logo-icon fas fa-popcorn" aria-hidden="true">🍿</i>
+                    </div>
+                    <div class="logo-text-block">
+                        <span class="logo-name">MELO</span>
+                        <span class="logo-sub">MOVIES</span>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Search and City Selector -->
+            <div class="nav-middle">
+                <!-- City Selector -->
+                <div class="city-selector">
+                    <select id="citySelect" class="city-dropdown">
+                        <option value="Mumbai">Mumbai</option>
+                        <option value="Delhi">Delhi</option>
+                        <option value="Bangalore">Bangalore</option>
+                        <option value="Hyderabad">Hyderabad</option>
+                        <option value="Pune">Pune</option>
+                        <option value="Bhubaneswar">Bhubaneswar</option>
+                        <option value="Kolkata">Kolkata</option>
+                    </select>
+                </div>
+
+                <!-- Search Bar -->
+                <div class="search-container">
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        class="search-input" 
+                        placeholder="Search movies..."
+                    >
+                    <button class="search-btn">🔍</button>
+                </div>
+            </div>
+
+            <!-- Right Nav Items -->
+            <div class="nav-right">
+                <button class="sign-in-btn">Sign In</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sign In Modal -->
+    <div id="signInModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>Sign In</h2>
+            
+            <!-- Sign In Form -->
+            <div class="sign-in-form">
+                <input type="text" id="emailInput" placeholder="Enter your email" class="form-input">
+                <input type="password" id="passwordInput" placeholder="Enter your password" class="form-input">
+                <button class="form-btn">Sign In with Email</button>
+            </div>
+
+            <div class="divider">OR</div>
+
+            <!-- Social Sign In Options -->
+            <div class="social-sign-in">
+                <button class="social-btn google-btn">
+                    <i class="fab fa-google"></i> Sign In with Google
+                </button>
+                <button class="social-btn apple-btn">
+                    <i class="fab fa-apple"></i> Sign In with Apple
+                </button>
+                <button class="social-btn phone-btn">
+                    <i class="fas fa-phone"></i> Sign In with Phone
+                </button>
+            </div>
+
+            <p class="sign-up-link">Don't have an account? <a href="#">Sign Up</a></p>
+        </div>
+    </div>
+
+    <!-- Movie Banner Carousel -->
+    <section class="banner">
+        <div class="carousel-container">
+            <div class="carousel-slide">
+                <img src="images/SPIDERMAN NO WAY HOME.jpeg" alt="Spider-Man">
+            </div>
+            <div class="carousel-slide">
+                <img src="images/intersttealer.jpg" alt="Interstellar">
+            </div>
+            <div class="carousel-slide">
+                <img src="images/strngerthings.jpg" alt="Stranger Things">
+            </div>
+        </div>
+        <button class="prev-btn" id="prevBtn">&#10094;</button>
+        <button class="next-btn" id="nextBtn">&#10095;</button>
+        <div class="carousel-indicators">
+            <span class="indicator active" data-slide="0"></span>
+            <span class="indicator" data-slide="1"></span>
+            <span class="indicator" data-slide="2"></span>
+        </div>
+    </section>
+
+    <!-- Movie Filter/Category Section - BookMyShow Style -->
+    <section class="filter-section">
+        <div class="filter-container">
+            <!-- Language Filter Row -->
+            <div class="filter-group">
+                <div class="language-chips" id="languageChips">
+                    <button class="lang-chip active" data-lang="all">All</button>
+                    <button class="lang-chip" data-lang="English">English</button>
+                    <button class="lang-chip" data-lang="Hindi">Hindi</button>
+                    <button class="lang-chip" data-lang="Odia">Odia</button>
+                </div>
+            </div>
+
+            <!-- Divider -->
+            <hr class="filter-divider">
+
+            <!-- Movies In City + Genre Filters -->
+            <div class="filter-header-row">
+                <h2 class="now-showing-title">Movies In Your City</h2>
+                <div class="genre-chips" id="genreChips">
+                    <button class="genre-chip active" data-filter="all">All Genres</button>
+                    <button class="genre-chip" data-filter="Action">Action</button>
+                    <button class="genre-chip" data-filter="Drama">Drama</button>
+                    <button class="genre-chip" data-filter="Comedy">Comedy</button>
+                    <button class="genre-chip" data-filter="Romance">Romance</button>
+                    <button class="genre-chip" data-filter="Sci-Fi">Sci-Fi</button>
+                    <button class="genre-chip" data-filter="Biography">Biography</button>
+                    <button class="genre-chip" data-filter="Fantasy">Fantasy</button>
+                    <button class="genre-chip" data-filter="Sports">Sports</button>
+                    <button class="genre-chip" data-filter="thriller">Thriller</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Movie Cards Container -->
+    <section class="movies-section">
+        <div class="movies-grid" id="moviesGrid">
+            <!-- Movie cards will be dynamically inserted here -->
+        </div>
+    </section>
+
+    <!-- Loading Animation -->
+    <div id="loadingSpinner" class="loading-spinner hidden">
+        <div class="spinner"></div>
+        <p>Loading movies...</p>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 MELO MOVIES. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

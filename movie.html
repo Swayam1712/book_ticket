@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Details - MELO MOVIES</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <a href="index.html" class="logo-link">
+                    <div class="logo-box">
+                        <i class="logo-icon fas fa-popcorn" aria-hidden="true">🍿</i>
+                    </div>
+                    <div class="logo-text-block">
+                        <span class="logo-name">MELO</span>
+                        <span class="logo-sub">MOVIES</span>
+                    </div>
+                </a>
+            </div>
+            <div class="nav-middle">
+                <div class="city-selector">
+                    <select id="citySelect" class="city-dropdown">
+                        <option value="Mumbai">Mumbai</option>
+                        <option value="Delhi">Delhi</option>
+                        <option value="Bangalore">Bangalore</option>
+                        <option value="Hyderabad">Hyderabad</option>
+                        <option value="Pune">Pune</option>
+                        <option value="Bhubaneswar">Bhubaneswar</option>
+                        <option value="Kolkata">Kolkata</option>
+                    </select>
+                </div>
+                <div class="search-container">
+                    <input type="text" id="searchInput" class="search-input" placeholder="Search movies...">
+                    <button class="search-btn">🔍</button>
+                </div>
+            </div>
+            <div class="nav-right">
+                <button class="sign-in-btn">Sign In</button>
+            </div>
+        </div>
+    </nav>
+
+    <div id="signInModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>Sign In</h2>
+            <div class="sign-in-form">
+                <input type="text" id="emailInput" placeholder="Enter your email" class="form-input">
+                <input type="password" id="passwordInput" placeholder="Enter your password" class="form-input">
+                <button class="form-btn">Sign In with Email</button>
+            </div>
+            <div class="divider">OR</div>
+            <div class="social-sign-in">
+                <button class="social-btn google-btn"><i class="fab fa-google"></i> Sign In with Google</button>
+                <button class="social-btn apple-btn"><i class="fab fa-apple"></i> Sign In with Apple</button>
+                <button class="social-btn phone-btn"><i class="fas fa-phone"></i> Sign In with Phone</button>
+            </div>
+            <p class="sign-up-link">Don't have an account? <a href="#">Sign Up</a></p>
+        </div>
+    </div>
+
+    <section class="movie-details-section">
+        <div class="movie-banner">
+            <img id="movieBanner" src="" alt="Movie Banner" class="banner-img">
+        </div>
+        <div class="movie-info-container">
+            <div class="movie-info-content">
+                <h1 id="movieTitle"></h1>
+                <div class="movie-meta">
+                    <span class="rating" id="movieRating"></span>
+                    <span class="duration" id="movieDuration"></span>
+                    <span class="language" id="movieLanguage"></span>
+                </div>
+                <p class="genre" id="movieGenre"></p>
+                <p class="description" id="movieDescription"></p>
+            </div>
+        </div>
+    </section>
+
+    <section class="showtime-section">
+        <div class="showtime-container">
+            <div class="back-button-container">
+                <button class="back-btn" id="backBtn">
+                    <i class="fas fa-arrow-left"></i> Back
+                </button>
+            </div>
+
+            <h2>Select Date</h2>
+            <div class="dates-container" id="datesContainer"></div>
+
+            <h2 id="showtimesTitle" style="display:none;">Select Showtime</h2>
+            <div class="showtimes-container" id="showtimesContainer"></div>
+
+            <div id="theaterSection" style="display:none;">
+                <h2>Select Theater in <span id="theaterCityLabel"></span></h2>
+                <div class="theaters-container" id="theatersContainer"></div>
+            </div>
+
+            <div class="selection-info">
+                <p id="selectionInfo"></p>
+            </div>
+
+            <button class="proceed-btn" id="proceedToBooking" disabled>
+                Proceed to Seat Selection
+            </button>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>&copy; 2026 MELO MOVIES. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        const theatersByCity = {
+            Bhubaneswar: [
+                { name: 'PVR Cinemas - Esplanade One', address: 'Rasulgarh, Bhubaneswar', showtimes: ['9:30 AM', '1:00 PM', '4:30 PM', '8:00 PM'] },
+                { name: 'INOX - Forum Mart', address: 'Saheed Nagar, Bhubaneswar', showtimes: ['10:15 AM', '2:00 PM', '5:45 PM', '9:15 PM'] },
+                { name: 'Cinepolis - DN Regalia', address: 'Patia, Bhubaneswar', showtimes: ['11:00 AM', '3:30 PM', '7:00 PM'] },
+                { name: 'BIG Cinemas - Anupam', address: 'MG Road, Bhubaneswar', showtimes: ['10:45 AM', '2:30 PM', '6:15 PM', '9:45 PM'] }
+            ],
+            Kolkata: [
+                { name: 'PVR - Quest Mall', address: 'Park Circus, Kolkata', showtimes: ['9:00 AM', '12:30 PM', '4:00 PM', '7:30 PM', '10:45 PM'] },
+                { name: 'INOX - South City Mall', address: 'Prince Anwar Shah Road, Kolkata', showtimes: ['10:30 AM', '2:15 PM', '6:00 PM', '9:30 PM'] },
+                { name: 'Cinepolis - Acropolis Mall', address: 'Gariahat, Kolkata', showtimes: ['11:15 AM', '3:00 PM', '6:45 PM', '10:00 PM'] },
+                { name: 'Nandan Cinema', address: 'AJC Bose Road, Kolkata', showtimes: ['9:45 AM', '1:15 PM', '5:00 PM', '8:30 PM'] }
+            ],
+            Mumbai: [
+                { name: 'PVR Cinemas - BKC', address: 'Bandra Kurla Complex, Mumbai', showtimes: ['9:00 AM', '12:00 PM', '3:30 PM', '7:00 PM', '10:30 PM'] },
+                { name: 'INOX - R-City Mall', address: 'Ghatkopar West, Mumbai', showtimes: ['10:00 AM', '1:45 PM', '5:15 PM', '8:45 PM'] },
+                { name: 'Cinepolis - Versova', address: 'Andheri West, Mumbai', showtimes: ['11:30 AM', '3:00 PM', '6:30 PM', '10:00 PM'] },
+                { name: 'Regal Cinema', address: 'Colaba, Mumbai', showtimes: ['10:30 AM', '2:00 PM', '5:30 PM', '9:00 PM'] }
+            ],
+            Delhi: [
+                { name: 'PVR Select Citywalk', address: 'Saket, New Delhi', showtimes: ['9:30 AM', '12:45 PM', '4:15 PM', '7:45 PM', '11:00 PM'] },
+                { name: 'INOX - Nehru Place', address: 'Nehru Place, New Delhi', showtimes: ['10:00 AM', '1:30 PM', '5:00 PM', '8:30 PM'] },
+                { name: 'Cinepolis - Pacific Mall', address: 'Subhash Nagar, New Delhi', showtimes: ['11:00 AM', '2:30 PM', '6:00 PM', '9:30 PM'] },
+                { name: 'Odeon Cinema', address: 'Connaught Place, New Delhi', showtimes: ['10:15 AM', '1:45 PM', '5:30 PM', '9:00 PM'] }
+            ],
+            Bangalore: [
+                { name: 'PVR - Orion Mall', address: 'Rajajinagar, Bangalore', showtimes: ['9:15 AM', '12:30 PM', '4:00 PM', '7:30 PM', '10:45 PM'] },
+                { name: 'INOX - Garuda Mall', address: 'Magrath Road, Bangalore', showtimes: ['10:45 AM', '2:15 PM', '5:45 PM', '9:15 PM'] },
+                { name: 'Cinepolis - Nexus Shantiniketan', address: 'Whitefield, Bangalore', showtimes: ['11:30 AM', '3:00 PM', '6:30 PM', '10:00 PM'] },
+                { name: 'Rex Theatre', address: 'Brigade Road, Bangalore', showtimes: ['10:00 AM', '1:30 PM', '5:00 PM', '8:30 PM'] }
+            ],
+            Hyderabad: [
+                { name: 'PVR - Inorbit Mall', address: 'Madhapur, Hyderabad', showtimes: ['9:00 AM', '12:15 PM', '3:45 PM', '7:15 PM', '10:30 PM'] },
+                { name: 'INOX - GVK One', address: 'Banjara Hills, Hyderabad', showtimes: ['10:30 AM', '2:00 PM', '5:30 PM', '9:00 PM'] },
+                { name: 'Cinepolis - Manjeera Mall', address: 'Kukatpally, Hyderabad', showtimes: ['11:00 AM', '2:45 PM', '6:15 PM', '9:45 PM'] },
+                { name: 'Prasads Multiplex', address: 'Tank Bund Road, Hyderabad', showtimes: ['9:30 AM', '1:00 PM', '4:30 PM', '8:00 PM', '11:00 PM'] }
+            ],
+            Pune: [
+                { name: 'PVR - Phoenix Marketcity', address: 'Viman Nagar, Pune', showtimes: ['9:45 AM', '1:15 PM', '4:45 PM', '8:15 PM'] },
+                { name: 'INOX - Bund Garden', address: 'Bund Garden Road, Pune', showtimes: ['10:30 AM', '2:00 PM', '5:30 PM', '9:00 PM'] },
+                { name: 'Cinepolis - Amanora Mall', address: 'Hadapsar, Pune', showtimes: ['11:15 AM', '3:00 PM', '6:30 PM', '10:00 PM'] },
+                { name: 'E-Square Multiplex', address: 'University Road, Pune', showtimes: ['10:00 AM', '1:30 PM', '5:00 PM', '8:30 PM'] }
+            ]
+        };
+
+        let selectedTheater = null;
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const movieId = getMovieIdFromURL();
+            displayMovieDetails(movieId);
+            generateAvailableDates();
+
+            document.getElementById('backBtn').addEventListener('click', () => window.history.back());
+
+            document.getElementById('citySelect').addEventListener('change', function() {
+                if (document.getElementById('theaterSection').style.display !== 'none') {
+                    showTheaters();
+                }
+            });
+
+            document.getElementById('proceedToBooking').addEventListener('click', function() {
+                const selectedDate = document.querySelector('.date-btn.active');
+                const city = document.getElementById('citySelect').value;
+                const mId = getMovieIdFromURL();
+
+                if (!selectedDate || !selectedShowtimeForTheater || !selectedTheater) {
+                    alert('Please select a date, and then choose a theater and showtime.');
+                    return;
+                }
+
+                const bookingData = {
+                    movieId: mId,
+                    date: selectedDate.dataset.date,
+                    time: selectedShowtimeForTheater,
+                    theater: selectedTheater,
+                    city
+                };
+
+                sessionStorage.setItem('bookingData', JSON.stringify(bookingData));
+                window.location.href = 'booking.html';
+            });
+        });
+
+        function getMovieIdFromURL() {
+            return parseInt(new URLSearchParams(window.location.search).get('id')) || 0;
+        }
+
+        function displayMovieDetails(movieId) {
+            const movie = moviesData[movieId];
+            if (!movie) return;
+            document.title = `${movie.title} - MELO MOVIES`;
+            document.getElementById('movieTitle').textContent = movie.title;
+            document.getElementById('movieBanner').src = movie.poster;
+            document.getElementById('movieRating').textContent = `⭐ ${movie.rating}`;
+            document.getElementById('movieDuration').textContent = movie.duration;
+            document.getElementById('movieLanguage').textContent = movie.language;
+            document.getElementById('movieGenre').textContent = `Genre: ${movie.genre}`;
+            document.getElementById('movieDescription').textContent = movie.description;
+        }
+
+        function generateAvailableDates() {
+            const container = document.getElementById('datesContainer');
+            container.innerHTML = '';
+            const today = new Date('2026-02-17');
+            for (let i = 0; i < 5; i++) {
+                const date = new Date(today);
+                date.setDate(date.getDate() + i);
+                const btn = document.createElement('button');
+                btn.className = 'date-btn';
+                btn.innerHTML = `
+                    <span class="day">${date.toLocaleDateString('en-US', { weekday: 'short' })}</span>
+                    <span class="date">${date.getDate()}</span>
+                `;
+                btn.dataset.date = date.toISOString().split('T')[0];
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.date-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    showTheaters();
+                    updateSelectionInfo();
+                });
+                container.appendChild(btn);
+            }
+        }
+
+        function showShowtimes() {
+            // Show theaters first — showtimes come after theater selection
+            showTheaters();
+        }
+
+        let selectedShowtimeForTheater = null;
+
+        function showTheaters() {
+            const city = document.getElementById('citySelect').value;
+            const theaters = theatersByCity[city] || [];
+            const container = document.getElementById('theatersContainer');
+            const section = document.getElementById('theaterSection');
+
+            container.innerHTML = '';
+            selectedTheater = null;
+            selectedShowtimeForTheater = null;
+            document.getElementById('theaterCityLabel').textContent = city;
+            document.getElementById('proceedToBooking').disabled = true;
+            document.getElementById('showtimesTitle').style.display = 'none';
+            document.getElementById('showtimesContainer').innerHTML = '';
+
+            theaters.forEach(theater => {
+                const card = document.createElement('div');
+                card.className = 'theater-card';
+                // Build showtime pills for this theater
+                const pillsHtml = theater.showtimes.map(t =>
+                    `<span class="theater-showtime-pill" data-time="${t}">${t}</span>`
+                ).join('');
+                card.innerHTML = `
+                    <div class="theater-info" style="flex:1;">
+                        <span class="theater-name">🎬 ${theater.name}</span>
+                        <span class="theater-address">📍 ${theater.address}</span>
+                        <div class="theater-showtime-row">${pillsHtml}</div>
+                    </div>
+                `;
+                // Attach click to showtime pills
+                card.querySelectorAll('.theater-showtime-pill').forEach(pill => {
+                    pill.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                        // Deselect all cards & pills
+                        document.querySelectorAll('.theater-card').forEach(c => c.classList.remove('active'));
+                        document.querySelectorAll('.theater-showtime-pill').forEach(p => p.classList.remove('active'));
+                        // Select this card and pill
+                        card.classList.add('active');
+                        this.classList.add('active');
+                        selectedTheater = theater.name;
+                        selectedShowtimeForTheater = this.dataset.time;
+                        // Sync the showtime-btn area (used by updateSelectionInfo / proceedToBooking)
+                        document.getElementById('proceedToBooking').disabled = false;
+                        updateSelectionInfo();
+                    });
+                });
+                container.appendChild(card);
+            });
+
+            section.style.display = 'block';
+        }
+
+        // Override getSelectedShowtime to use pill selection
+        function getSelectedShowtime() {
+            return selectedShowtimeForTheater;
+        }
+
+        function updateSelectionInfo() {
+            const selectedDate = document.querySelector('.date-btn.active');
+            const movie = moviesData[getMovieIdFromURL()];
+            const info = document.getElementById('selectionInfo');
+
+            if (selectedDate && selectedShowtimeForTheater && selectedTheater) {
+                info.textContent = `${movie.title} | ${selectedTheater} | ${selectedDate.dataset.date} at ${selectedShowtimeForTheater}`;
+            } else if (selectedDate && selectedShowtimeForTheater) {
+                info.textContent = `${movie.title} on ${selectedDate.dataset.date} at ${selectedShowtimeForTheater} — select a theater below`;
+            } else if (selectedDate) {
+                info.textContent = `${movie.title} on ${selectedDate.dataset.date} — select a theater & showtime below`;
+            }
+        }
+    </script>
+</body>
+</html>

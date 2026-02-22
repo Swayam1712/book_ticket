@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Confirmation - MELO MOVIES</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <a href="index.html" class="logo-link">
+                    <div class="logo-box"><i class="logo-icon">🍿</i></div>
+                    <div class="logo-text-block">
+                        <span class="logo-name">MELO</span>
+                        <span class="logo-sub">MOVIES</span>
+                    </div>
+                </a>
+            </div>
+            <div class="nav-middle">
+                <div class="city-selector">
+                    <select id="citySelect" class="city-dropdown">
+                        <option value="Mumbai">Mumbai</option>
+                        <option value="Delhi">Delhi</option>
+                        <option value="Bangalore">Bangalore</option>
+                        <option value="Hyderabad">Hyderabad</option>
+                        <option value="Pune">Pune</option>
+                        <option value="Bhubaneswar">Bhubaneswar</option>
+                        <option value="Kolkata">Kolkata</option>
+                    </select>
+                </div>
+                <div class="search-container">
+                    <input type="text" id="searchInput" class="search-input" placeholder="Search movies...">
+                    <button class="search-btn">🔍</button>
+                </div>
+            </div>
+            <div class="nav-right">
+                <button class="sign-in-btn">Sign In</button>
+            </div>
+        </div>
+    </nav>
+
+    <div id="signInModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>Sign In</h2>
+            <div class="sign-in-form">
+                <input type="text" id="emailInput" placeholder="Enter your email" class="form-input">
+                <input type="password" id="passwordInput" placeholder="Enter your password" class="form-input">
+                <button class="form-btn">Sign In with Email</button>
+            </div>
+            <div class="divider">OR</div>
+            <div class="social-sign-in">
+                <button class="social-btn google-btn"><i class="fab fa-google"></i> Sign In with Google</button>
+                <button class="social-btn apple-btn"><i class="fab fa-apple"></i> Sign In with Apple</button>
+                <button class="social-btn phone-btn"><i class="fas fa-phone"></i> Sign In with Phone</button>
+            </div>
+            <p class="sign-up-link">Don't have an account? <a href="#">Sign Up</a></p>
+        </div>
+    </div>
+
+    <section class="confirmation-section">
+        <div class="confirmation-container">
+            <div class="success-icon">✓</div>
+            <h1>Booking Confirmed!</h1>
+            <p class="confirmation-subtitle">Your movie tickets are booked successfully</p>
+
+            <div class="confirmation-card">
+                <div class="card-section">
+                    <h3>Booking Details</h3>
+                    <div class="detail-row">
+                        <label>Booking ID:</label>
+                        <span id="bookingId" class="booking-id"></span>
+                        <button class="copy-btn" onclick="copyToClipboard()">📋 Copy</button>
+                    </div>
+                    <div class="detail-row">
+                        <label>Movie:</label>
+                        <span id="movieName"></span>
+                    </div>
+                    <div class="detail-row" id="theaterRow" style="display:none;">
+                        <label>Theater:</label>
+                        <span id="bookingTheater"></span>
+                    </div>
+                    <div class="detail-row">
+                        <label>Date:</label>
+                        <span id="bookingDate"></span>
+                    </div>
+                    <div class="detail-row">
+                        <label>Time:</label>
+                        <span id="bookingTime"></span>
+                    </div>
+                    <div class="detail-row">
+                        <label>City:</label>
+                        <span id="bookingCity"></span>
+                    </div>
+                </div>
+
+                <div class="card-section">
+                    <h3>Seat Details</h3>
+                    <div class="seats-display">
+                        <div class="selected-seats" id="selectedSeats"></div>
+                    </div>
+                </div>
+
+                <div class="card-section price-section">
+                    <h3>Price Breakdown</h3>
+                    <div id="confirmPriceBreakdown"></div>
+                    <div class="price-row">
+                        <span>Convenience Fee</span>
+                        <span>₹30</span>
+                    </div>
+                    <div class="price-row total">
+                        <span>Total Amount Paid</span>
+                        <span>₹<span id="totalAmount">0</span></span>
+                    </div>
+                </div>
+
+                <div class="qr-code-section">
+                    <h3>Your Ticket QR Code</h3>
+                    <div id="qrCode"></div>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn-primary" onclick="downloadTicket()">📥 Download Ticket</button>
+                <button class="btn-secondary" onclick="window.location.href='index.html'">🏠 Back to Home</button>
+            </div>
+
+            <div class="important-notes">
+                <h3>Important Information</h3>
+                <ul>
+                    <li>Arrive at the theater 15 minutes before show time</li>
+                    <li>Show your Booking ID at the ticket counter</li>
+                    <li>Seats are reserved in your name</li>
+                    <li>No cancellation policy applies</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>&copy; 2026 MELO MOVIES. All rights reserved.</p>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
